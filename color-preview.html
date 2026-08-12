@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gridline Studio — Full Palette v2</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #0a0a0a; color: #fff; min-height: 100vh; display: flex; flex-direction: column; align-items: center; gap: 56px; padding: 60px 24px; }
+  h1 { font-size: 1.1rem; letter-spacing: 0.15em; text-transform: uppercase; color: #888; font-weight: 500; }
+  .swatches { display: flex; gap: 28px; flex-wrap: wrap; justify-content: center; }
+  .swatch { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+  .swatch-color { width: 160px; height: 160px; border-radius: 18px; border: 1px solid rgba(255,255,255,0.06); position: relative; overflow: hidden; }
+  /* Glossy helmet shine effect */
+  .swatch-color::after {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, rgba(255,255,255,0.35) 0%, rgba(255,255,255,0.08) 40%, transparent 60%);
+    border-radius: 18px;
+  }
+  .swatch-label { font-size: 0.78rem; color: #aaa; letter-spacing: 0.05em; }
+  .swatch-hex { font-size: 1rem; font-weight: 600; font-family: 'SF Mono', 'Fira Code', monospace; }
+  .swatch-role { font-size: 0.7rem; color: #666; text-transform: uppercase; letter-spacing: 0.1em; margin-top: -4px; }
+  .divider { width: 100%; max-width: 900px; height: 1px; background: rgba(255,255,255,0.08); }
+
+  .preview-section { width: 100%; max-width: 900px; border-radius: 16px; overflow: hidden; }
+  .preview-dark { background: #0C0C0F; padding: 48px; text-align: center; }
+  .preview-light { background: #F4F5F7; padding: 48px; text-align: center; }
+  .preview-dark h2 { font-size: 2.2rem; font-weight: 700; color: #EAEDF2; margin-bottom: 8px; }
+  .preview-dark p { font-size: 1rem; color: #8A8F98; line-height: 1.6; }
+  .preview-light h2 { font-size: 2.2rem; font-weight: 700; color: #0C0C0F; margin-bottom: 8px; }
+  .preview-light p { font-size: 1rem; color: #555B66; line-height: 1.6; }
+  .accent { color: #0A84FF; }
+  .btn { display: inline-block; margin-top: 20px; padding: 13px 28px; border-radius: 10px; font-size: 0.95rem; font-weight: 600; border: none; cursor: pointer; letter-spacing: 0.02em; }
+  /* Glossy button effect */
+  .btn-primary { background: linear-gradient(180deg, #3D9EFF 0%, #0A84FF 40%, #0070E0 100%); color: #fff; box-shadow: 0 1px 0 rgba(255,255,255,0.15) inset, 0 4px 12px rgba(10,132,255,0.3); }
+  .btn-secondary { background: linear-gradient(180deg, #BCC8DC 0%, #8D9BB5 100%); color: #0C0C0F; margin-left: 10px; box-shadow: 0 1px 0 rgba(255,255,255,0.3) inset; }
+  .btn-accent { background: linear-gradient(180deg, #5FFF9F 0%, #00F076 40%, #00CC62 100%); color: #0C0C0F; box-shadow: 0 1px 0 rgba(255,255,255,0.2) inset, 0 4px 12px rgba(0,240,118,0.25); }
+  .btn-outline { background: transparent; color: #0A84FF; border: 1.5px solid #0A84FF; margin-left: 10px; }
+  .btn-light { background: linear-gradient(180deg, #3D9EFF 0%, #0A84FF 40%, #0070E0 100%); color: #fff; box-shadow: 0 1px 0 rgba(255,255,255,0.15) inset, 0 4px 12px rgba(10,132,255,0.2); }
+  .btn-light-outline { background: transparent; color: #0C0C0F; border: 1.5px solid #0C0C0F; margin-left: 10px; }
+</style>
+</head>
+<body>
+  <h1>Gridline Studio — Full Palette v2</h1>
+
+  <div class="swatches">
+    <div class="swatch">
+      <div class="swatch-color" style="background: linear-gradient(145deg, #3D9EFF 0%, #0A84FF 50%, #0668CC 100%);"></div>
+      <span class="swatch-label">Electric Blue</span>
+      <span class="swatch-hex">#0A84FF</span>
+      <span class="swatch-role">Primary</span>
+    </div>
+    <div class="swatch">
+      <div class="swatch-color" style="background: linear-gradient(145deg, #BCC8DC 0%, #8D9BB5 50%, #6B7A96 100%);"></div>
+      <span class="swatch-label">Chrome</span>
+      <span class="swatch-hex">#8D9BB5</span>
+      <span class="swatch-role">Secondary</span>
+    </div>
+    <div class="swatch">
+      <div class="swatch-color" style="background: linear-gradient(145deg, #5FFF9F 0%, #00F076 50%, #00CC62 100%);"></div>
+      <span class="swatch-label">Neon Mint</span>
+      <span class="swatch-hex">#00F076</span>
+      <span class="swatch-role">Accent</span>
+    </div>
+    <div class="swatch">
+      <div class="swatch-color" style="background: linear-gradient(145deg, #1A1A1F 0%, #0C0C0F 50%, #050507 100%);"></div>
+      <span class="swatch-label">Void</span>
+      <span class="swatch-hex">#0C0C0F</span>
+      <span class="swatch-role">Dark</span>
+    </div>
+    <div class="swatch">
+      <div class="swatch-color" style="background: linear-gradient(145deg, #FFFFFF 0%, #F4F5F7 50%, #E8EAEE 100%);"></div>
+      <span class="swatch-label">Frost</span>
+      <span class="swatch-hex">#F4F5F7</span>
+      <span class="swatch-role">Light</span>
+    </div>
+    <div class="swatch">
+      <div class="swatch-color" style="background: linear-gradient(145deg, #3A3D47 0%, #2A2D35 50%, #1E2028 100%);"></div>
+      <span class="swatch-label">Graphite</span>
+      <span class="swatch-hex">#2A2D35</span>
+      <span class="swatch-role">Mid</span>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- Dark section preview -->
+  <div class="preview-section">
+    <div class="preview-dark">
+      <h2>Gridline <span class="accent">Studio</span></h2>
+      <p>Websites engineered with intent.</p>
+      <div style="margin-top: 20px;">
+        <button class="btn btn-primary">Get Started</button>
+        <button class="btn btn-secondary">View Work</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Light section preview -->
+  <div class="preview-section">
+    <div class="preview-light">
+      <h2>Gridline <span class="accent">Studio</span></h2>
+      <p>Websites engineered with intent.</p>
+      <div style="margin-top: 20px;">
+        <button class="btn btn-light">Get Started</button>
+        <button class="btn btn-light-outline">View Work</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Accent CTA preview -->
+  <div class="preview-section">
+    <div class="preview-dark" style="background: #0C0C0F;">
+      <h2 style="font-size: 1.6rem;">Ready to elevate your business online?</h2>
+      <div style="margin-top: 20px;">
+        <button class="btn btn-accent">Start a Project</button>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

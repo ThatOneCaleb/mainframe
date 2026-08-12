@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gridline Studio — Font Pairings</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=DM+Sans:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Inter:wght@400;500;600&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: #0a0a0a; color: #fff; min-height: 100vh; display: flex; flex-direction: column; align-items: center; gap: 48px; padding: 60px 24px; }
+  h1 { font-family: -apple-system, sans-serif; font-size: 1.1rem; letter-spacing: 0.15em; text-transform: uppercase; color: #888; font-weight: 500; }
+  .pairing { width: 100%; max-width: 900px; border-radius: 16px; overflow: hidden; border: 1px solid rgba(255,255,255,0.06); }
+  .pairing-header { padding: 16px 32px; background: rgba(255,255,255,0.03); border-bottom: 1px solid rgba(255,255,255,0.06); display: flex; justify-content: space-between; align-items: center; }
+  .pairing-header span { font-family: -apple-system, sans-serif; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.12em; color: #666; }
+  .pairing-header .num { color: #0A84FF; font-weight: 600; }
+  .pairing-body { padding: 40px 32px; background: #0C0C0F; }
+  .pairing-body-light { padding: 40px 32px; background: #F4F5F7; }
+
+  /* Pairing 1 */
+  .p1-display { font-family: 'Sora', sans-serif; }
+  .p1-body { font-family: 'DM Sans', sans-serif; }
+
+  /* Pairing 2 */
+  .p2-display { font-family: 'Plus Jakarta Sans', sans-serif; }
+  .p2-body { font-family: 'Inter', sans-serif; }
+
+  /* Pairing 3 */
+  .p3-display { font-family: 'Outfit', sans-serif; }
+  .p3-body { font-family: 'Satoshi', sans-serif; }
+
+  .heading-xl { font-size: 3.2rem; font-weight: 800; letter-spacing: -0.03em; line-height: 1.05; color: #EAEDF2; margin-bottom: 16px; }
+  .heading-lg { font-size: 1.6rem; font-weight: 700; letter-spacing: -0.02em; line-height: 1.2; color: #EAEDF2; margin-bottom: 12px; }
+  .body-text { font-size: 1.05rem; font-weight: 400; line-height: 1.7; color: #8A8F98; max-width: 600px; margin-bottom: 20px; }
+  .accent { color: #0A84FF; }
+  .label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.14em; color: #555; margin-bottom: 20px; }
+  .btn { display: inline-block; padding: 13px 28px; border-radius: 10px; font-size: 0.95rem; font-weight: 600; border: none; cursor: pointer; background: linear-gradient(180deg, #3D9EFF 0%, #0A84FF 40%, #0070E0 100%); color: #fff; box-shadow: 0 1px 0 rgba(255,255,255,0.15) inset, 0 4px 12px rgba(10,132,255,0.3); }
+  .font-names { font-family: -apple-system, sans-serif; font-size: 0.8rem; color: #444; margin-top: 16px; padding-top: 16px; border-top: 1px solid rgba(255,255,255,0.05); }
+
+  /* Light variants */
+  .heading-xl-light { font-size: 3.2rem; font-weight: 800; letter-spacing: -0.03em; line-height: 1.05; color: #0C0C0F; margin-bottom: 16px; }
+  .body-text-light { font-size: 1.05rem; font-weight: 400; line-height: 1.7; color: #555B66; max-width: 600px; }
+</style>
+</head>
+<body>
+  <h1>Font Pairing Options</h1>
+
+  <!-- Pairing 1: Sora + DM Sans -->
+  <div class="pairing">
+    <div class="pairing-header">
+      <span class="num">Option 1</span>
+      <span>Sora + DM Sans</span>
+    </div>
+    <div class="pairing-body">
+      <p class="label p1-body">001 / Display</p>
+      <h2 class="heading-xl p1-display">Gridline <span class="accent">Studio</span></h2>
+      <h3 class="heading-lg p1-display">Websites engineered with intent.</h3>
+      <p class="body-text p1-body">We design and build high-performance websites for small businesses ready to compete at a higher level. Every layout, interaction, and detail is deliberate.</p>
+      <button class="btn p1-body">Start a Project</button>
+      <p class="font-names">Display: Sora 800 &nbsp;|&nbsp; Body: DM Sans 400</p>
+    </div>
+  </div>
+
+  <!-- Pairing 2: Plus Jakarta Sans + Inter -->
+  <div class="pairing">
+    <div class="pairing-header">
+      <span class="num">Option 2</span>
+      <span>Plus Jakarta Sans + Inter</span>
+    </div>
+    <div class="pairing-body">
+      <p class="label p2-body">001 / Display</p>
+      <h2 class="heading-xl p2-display">Gridline <span class="accent">Studio</span></h2>
+      <h3 class="heading-lg p2-display">Websites engineered with intent.</h3>
+      <p class="body-text p2-body">We design and build high-performance websites for small businesses ready to compete at a higher level. Every layout, interaction, and detail is deliberate.</p>
+      <button class="btn p2-body">Start a Project</button>
+      <p class="font-names">Display: Plus Jakarta Sans 800 &nbsp;|&nbsp; Body: Inter 400</p>
+    </div>
+  </div>
+
+  <!-- Pairing 3: Outfit + Satoshi -->
+  <div class="pairing">
+    <div class="pairing-header">
+      <span class="num">Option 3</span>
+      <span>Outfit + Satoshi</span>
+    </div>
+    <div class="pairing-body">
+      <p class="label p3-body">001 / Display</p>
+      <h2 class="heading-xl p3-display">Gridline <span class="accent">Studio</span></h2>
+      <h3 class="heading-lg p3-display">Websites engineered with intent.</h3>
+      <p class="body-text p3-body">We design and build high-performance websites for small businesses ready to compete at a higher level. Every layout, interaction, and detail is deliberate.</p>
+      <button class="btn p3-body">Start a Project</button>
+      <p class="font-names">Display: Outfit 800 &nbsp;|&nbsp; Body: Satoshi 400</p>
+    </div>
+  </div>
+</body>
+</html>

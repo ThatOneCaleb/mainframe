@@ -1,0 +1,36 @@
+/* ============================================
+   MAINFRAME — 3D Experience (pure, text-free)
+   Scroll-driven, duotone-graded
+   ============================================ */
+:root{ --accent:#39d6ff; --ease:cubic-bezier(0.16,1,0.3,1); --font-mono:'Space Mono',monospace; }
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html,body{height:100%;}
+body{background:#05060a;color:#cfe6ff;font-family:var(--font-mono);overflow-x:hidden;}
+
+/* LOADER */
+#loader{position:fixed;inset:0;z-index:1000;background:#05060a;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:18px;transition:opacity .8s var(--ease),visibility .8s;}
+#loader.done{opacity:0;visibility:hidden;}
+.loader-bar-track{width:min(240px,52vw);height:1px;background:rgba(207,230,255,.16);overflow:hidden;}
+#loader-bar{height:100%;width:0;background:var(--accent);box-shadow:0 0 12px var(--accent);transition:width .2s linear;}
+#loader-percent{font-size:.74rem;letter-spacing:.24em;color:rgba(207,230,255,.55);}
+
+/* minimal nav */
+.back{position:fixed;top:24px;left:26px;z-index:50;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;
+  color:rgba(207,230,255,.7);text-decoration:none;mix-blend-mode:difference;transition:color .3s var(--ease);}
+.back:hover{color:#fff;}
+
+/* THE STAGE — isolated so the duotone blends only affect the canvas */
+.stage{position:fixed;inset:0;z-index:1;isolation:isolate;overflow:hidden;background:#05060a;will-change:transform;}
+#canvas{position:absolute;inset:0;width:100%;height:100%;display:block;}
+
+/* scroll cue — no text, just an animated line */
+.cue{position:fixed;left:50%;bottom:34px;transform:translateX(-50%);z-index:40;transition:opacity .6s var(--ease);}
+.cue-line{display:block;width:1px;height:46px;background:linear-gradient(var(--accent),transparent);transform-origin:top;
+  animation:cue 2s var(--ease) infinite;}
+.cue.hide{opacity:0;}
+@keyframes cue{0%{transform:scaleY(0);}45%{transform:scaleY(1);}100%{transform:scaleY(0);transform-origin:bottom;}}
+
+#scroll-container{position:relative;z-index:0;height:560vh;}
+
+@media (prefers-reduced-motion:reduce){ .grain,.cue-line{animation:none;} }

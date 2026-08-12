@@ -1,0 +1,13 @@
+node_modules
+temporary screenshots
+reference-capture
+template-reference
+scroll-capture.mjs
+screenshot.mjs
+extract-template.mjs
+serve.mjs
+.DS_Store
+*.log
+AGENTS.md
+CLAUDE.md
+CLAUDE (website building) copy.md

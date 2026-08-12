@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KINETIC — A Scroll-Driven Demo</title>
+<meta name="description" content="A scroll-driven animation demo — pinned scenes, parallax, choreographed reveals, and velocity-aware motion.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0a0a0c;
+    --bg-2:#101015;
+    --cream:#f5f2ec;
+    --ink:#0a0a0c;
+    --muted:#8b8b95;
+    --accent:#ff5a3c;     /* coral */
+    --accent-2:#c8f04a;   /* acid lime */
+    --line:rgba(245,242,236,0.12);
+    --font-display:'Syne',sans-serif;
+    --font-body:'Manrope',system-ui,sans-serif;
+    --ease:cubic-bezier(0.16,1,0.3,1);
+  }
+
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+  html{-webkit-font-smoothing:antialiased;}
+  body{
+    background:var(--bg);
+    color:var(--cream);
+    font-family:var(--font-body);
+    overflow-x:hidden;
+  }
+  body.no-scroll{overflow:hidden;}
+
+  ::selection{background:var(--accent);color:var(--ink);}
+
+  /* grain / noise overlay for depth */
+  body::after{
+    content:'';
+    position:fixed;inset:0;z-index:9998;pointer-events:none;
+    opacity:0.035;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* ---------- scroll progress ---------- */
+  .progress{
+    position:fixed;top:0;left:0;height:3px;width:100%;
+    transform:scaleX(0);transform-origin:0 50%;
+    background:linear-gradient(90deg,var(--accent),var(--accent-2));
+    z-index:9999;will-change:transform;
+  }
+
+  /* ---------- top bar ---------- */
+  .topbar{
+    position:fixed;top:0;left:0;right:0;z-index:200;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:24px clamp(20px,4vw,56px);
+    mix-blend-mode:difference;
+  }
+  .topbar .mark{font-family:var(--font-display);font-weight:800;letter-spacing:-0.02em;font-size:1.1rem;color:#fff;}
+  .topbar .meta{font-size:0.72rem;letter-spacing:0.22em;text-transform:uppercase;color:#fff;opacity:0.8;}
+
+  /* ---------- hero (pinned) ---------- */
+  .hero{
+    height:100vh;position:relative;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;text-align:center;
+    padding:0 24px;overflow:hidden;
+  }
+  .hero-glow{
+    position:absolute;width:80vw;height:80vw;max-width:900px;max-height:900px;
+    border-radius:50%;
+    background:radial-gradient(circle at 50% 50%,rgba(255,90,60,0.22),transparent 60%);
+    filter:blur(20px);z-index:0;
+  }
+  .hero-eyebrow{
+    position:relative;z-index:2;font-size:0.78rem;letter-spacing:0.34em;
+    text-transform:uppercase;color:var(--accent);margin-bottom:28px;
+  }
+  .hero h1{
+    position:relative;z-index:2;font-family:var(--font-display);font-weight:800;
+    font-size:clamp(4.5rem,21vw,20rem);line-height:0.84;letter-spacing:-0.05em;
+  }
+  .hero h1 .ch{display:inline-block;will-change:transform,opacity;}
+  .hero-sub{
+    position:relative;z-index:2;margin-top:36px;max-width:34ch;
+    font-size:clamp(1rem,1.4vw,1.3rem);line-height:1.5;color:var(--muted);
+  }
+  .scroll-cue{
+    position:absolute;bottom:34px;left:50%;transform:translateX(-50%);z-index:2;
+    display:flex;flex-direction:column;align-items:center;gap:10px;
+    font-size:0.68rem;letter-spacing:0.24em;text-transform:uppercase;color:var(--muted);
+  }
+  .scroll-cue .bar{width:1px;height:46px;background:linear-gradient(var(--accent),transparent);
+    transform-origin:top;animation:cue 2s var(--ease) infinite;}
+  @keyframes cue{0%{transform:scaleY(0);}40%{transform:scaleY(1);}100%{transform:scaleY(0);transform-origin:bottom;}}
+
+  /* ---------- generic section ---------- */
+  section{position:relative;}
+  .wrap{max-width:1280px;margin:0 auto;padding:0 clamp(20px,5vw,72px);}
+  .eyebrow{font-size:0.74rem;letter-spacing:0.26em;text-transform:uppercase;color:var(--accent);display:block;margin-bottom:24px;}
+  .display{font-family:var(--font-display);font-weight:800;letter-spacing:-0.035em;line-height:0.98;}
+
+  /* ---------- statement w/ parallax ---------- */
+  .statement{padding:clamp(140px,24vh,300px) 0;}
+  .statement .display{font-size:clamp(2.4rem,7vw,6rem);max-width:16ch;}
+  .statement .accent{color:var(--accent);}
+  .par-shape{position:absolute;border-radius:50%;z-index:0;pointer-events:none;will-change:transform;}
+  .par-shape.s1{width:clamp(120px,14vw,220px);height:clamp(120px,14vw,220px);right:8%;top:14%;
+    background:radial-gradient(circle at 35% 30%,var(--accent-2),transparent 70%);opacity:0.5;filter:blur(2px);}
+  .par-shape.s2{width:clamp(80px,9vw,150px);height:clamp(80px,9vw,150px);left:6%;bottom:16%;
+    border:1px solid var(--line);}
+  .par-shape.s3{width:10px;height:10px;left:42%;top:24%;background:var(--accent);}
+
+  /* ---------- pinned horizontal marquee ---------- */
+  .marquee-pin{height:100vh;display:flex;align-items:center;overflow:hidden;background:var(--accent);color:var(--ink);}
+  .marquee-row{display:flex;white-space:nowrap;will-change:transform;}
+  .marquee-row span{font-family:var(--font-display);font-weight:800;font-size:clamp(5rem,17vw,15rem);
+    letter-spacing:-0.04em;padding-right:0.3em;display:inline-flex;align-items:center;gap:0.3em;}
+  .marquee-row .dot{width:0.18em;height:0.18em;border-radius:50%;background:var(--ink);display:inline-block;}
+  .marquee-row .out{-webkit-text-stroke:2px var(--ink);color:transparent;}
+
+  /* ---------- choreographed reveal grid ---------- */
+  .features{padding:clamp(120px,18vh,240px) 0;background:var(--bg-2);}
+  .features-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:clamp(48px,8vh,100px);}
+  .features-head .display{font-size:clamp(2rem,4.5vw,3.6rem);}
+  .features-head p{max-width:36ch;color:var(--muted);line-height:1.6;}
+  .feat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);border:1px solid var(--line);}
+  .feat{background:var(--bg-2);padding:clamp(28px,4vw,56px);min-height:clamp(220px,26vh,320px);
+    display:flex;flex-direction:column;justify-content:space-between;will-change:transform,opacity;
+    transition:background 0.5s var(--ease);}
+  .feat:hover{background:#16161c;}
+  .feat-no{font-family:var(--font-display);font-weight:700;font-size:0.9rem;color:var(--accent);}
+  .feat h3{font-family:var(--font-display);font-weight:700;font-size:clamp(1.5rem,2.6vw,2.2rem);letter-spacing:-0.02em;margin-bottom:14px;}
+  .feat p{color:var(--muted);line-height:1.6;max-width:34ch;}
+
+  /* ---------- stats (dark overlay + count up) ---------- */
+  .stats{padding:clamp(120px,20vh,260px) 0;text-align:center;position:relative;overflow:hidden;}
+  .stats .glow{position:absolute;inset:0;z-index:0;
+    background:radial-gradient(60% 80% at 50% 30%,rgba(200,240,74,0.10),transparent 60%);}
+  .stats-grid{position:relative;z-index:1;display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(24px,4vw,48px);}
+  .stat .num{font-family:var(--font-display);font-weight:800;font-size:clamp(3rem,7vw,6rem);line-height:1;letter-spacing:-0.04em;}
+  .stat .num .suf{color:var(--accent);}
+  .stat .lbl{margin-top:14px;font-size:0.8rem;letter-spacing:0.06em;text-transform:uppercase;color:var(--muted);}
+
+  /* ---------- clip-path image reveal ---------- */
+  .reveal-img{padding:0 0 clamp(120px,18vh,220px);}
+  .reveal-img .frame{position:relative;height:clamp(60vh,80vh,860px);overflow:hidden;
+    clip-path:inset(12% 12% 12% 12%);will-change:clip-path;}
+  .reveal-img .clip-visual{position:absolute;inset:0;width:100%;height:120%;will-change:transform;
+    background:
+      radial-gradient(55% 70% at 28% 22%,rgba(255,90,60,0.95),transparent 62%),
+      radial-gradient(45% 60% at 82% 88%,rgba(200,240,74,0.55),transparent 60%),
+      linear-gradient(135deg,#1c1422,#0a0a0c 70%);}
+  .reveal-img .clip-visual::after{content:'';position:absolute;left:50%;top:46%;
+    width:min(38vw,380px);height:min(38vw,380px);transform:translate(-50%,-50%);
+    border-radius:50%;border:1.5px solid rgba(245,242,236,0.45);
+    box-shadow:0 0 0 1px rgba(245,242,236,0.08),inset 0 0 80px rgba(255,90,60,0.25);}
+  .reveal-img .cap{position:absolute;left:clamp(20px,5vw,60px);bottom:clamp(20px,5vw,60px);z-index:2;
+    font-family:var(--font-display);font-weight:800;font-size:clamp(2rem,5vw,4rem);letter-spacing:-0.03em;
+    mix-blend-mode:difference;color:#fff;max-width:14ch;line-height:0.95;}
+
+  /* ---------- outro ---------- */
+  .outro{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:120px 24px;}
+  .outro .display{font-size:clamp(3rem,12vw,11rem);}
+  .outro .display .accent{color:var(--accent);}
+  .btn{
+    margin-top:48px;display:inline-flex;align-items:center;gap:12px;
+    padding:18px 34px;border-radius:100px;background:var(--cream);color:var(--ink);
+    font-weight:700;text-decoration:none;font-size:1rem;
+    transition:transform 0.4s var(--ease),box-shadow 0.4s var(--ease),background 0.4s var(--ease);
+    box-shadow:0 16px 40px -16px rgba(255,90,60,0.5);
+  }
+  .btn:hover{transform:translateY(-3px);background:var(--accent);color:var(--ink);box-shadow:0 22px 50px -16px rgba(255,90,60,0.7);}
+  .btn:focus-visible{outline:2px solid var(--accent-2);outline-offset:3px;}
+  .btn:active{transform:translateY(-1px);}
+  .outro .foot{margin-top:80px;font-size:0.74rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--muted);}
+  .outro .foot a{color:var(--cream);text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:2px;}
+
+  /* ---------- reveal initial states (set by JS too, fallback here) ---------- */
+  [data-reveal]{will-change:transform,opacity;}
+
+  @media (max-width:760px){
+    .feat-grid{grid-template-columns:1fr;}
+    .stats-grid{grid-template-columns:1fr 1fr;gap:48px 24px;}
+    .features-head{flex-direction:column;align-items:flex-start;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important;}
+  }
+</style>
+</head>
+<body>
+
+<div class="progress" id="progress"></div>
+
+<header class="topbar">
+  <span class="mark">KINETIC</span>
+  <span class="meta">Scroll-Driven Demo</span>
+</header>
+
+<!-- ===== HERO (pinned, scales out) ===== -->
+<section class="hero" id="hero">
+  <div class="hero-glow" id="hero-glow"></div>
+  <span class="hero-eyebrow">Motion, on demand</span>
+  <h1 id="hero-title">KINETIC</h1>
+  <p class="hero-sub">A scroll is an instrument. Every pixel responds to where you are — pinned scenes, parallax, choreographed reveals.</p>
+  <div class="scroll-cue"><span>Scroll</span><span class="bar"></span></div>
+</section>
+
+<!-- ===== STATEMENT w/ parallax ===== -->
+<section class="statement">
+  <div class="par-shape s1" data-speed="-0.18"></div>
+  <div class="par-shape s2" data-speed="0.12"></div>
+  <div class="par-shape s3" data-speed="-0.3"></div>
+  <div class="wrap">
+    <span class="eyebrow" data-reveal="up">001 — Principle</span>
+    <h2 class="display" data-reveal="lines">We don't <span class="accent">decorate</span> with motion. We design with it.</h2>
+  </div>
+</section>
+
+<!-- ===== PINNED HORIZONTAL MARQUEE ===== -->
+<section class="marquee-pin" id="marquee">
+  <div class="marquee-row" id="marquee-row">
+    <span>Scroll<span class="dot"></span><span class="out">Motion</span><span class="dot"></span>Craft<span class="dot"></span><span class="out">Kinetic</span><span class="dot"></span></span>
+    <span>Scroll<span class="dot"></span><span class="out">Motion</span><span class="dot"></span>Craft<span class="dot"></span><span class="out">Kinetic</span><span class="dot"></span></span>
+  </div>
+</section>
+
+<!-- ===== CHOREOGRAPHED REVEAL GRID ===== -->
+<section class="features">
+  <div class="wrap">
+    <div class="features-head">
+      <h2 class="display" data-reveal="up">What moves</h2>
+      <p data-reveal="up">Each section is wired to the scroll position — animations play forward as you descend and hold their state, never janky, never random.</p>
+    </div>
+    <div class="feat-grid">
+      <div class="feat" data-reveal="rise"><span class="feat-no">01</span><div><h3>Parallax depth</h3><p>Layers drift at different speeds to fake real space and dimension.</p></div></div>
+      <div class="feat" data-reveal="rise"><span class="feat-no">02</span><div><h3>Pinned scenes</h3><p>A section locks in place while its contents animate through.</p></div></div>
+      <div class="feat" data-reveal="rise"><span class="feat-no">03</span><div><h3>Reveal choreography</h3><p>Label, then heading, then body — staggered, never all at once.</p></div></div>
+      <div class="feat" data-reveal="rise"><span class="feat-no">04</span><div><h3>Velocity aware</h3><p>Scrub-bound timelines track your exact scroll, both directions.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== STATS (count up) ===== -->
+<section class="stats">
+  <div class="glow"></div>
+  <div class="wrap">
+    <div class="stats-grid">
+      <div class="stat"><div class="num"><span data-count="240">0</span><span class="suf">+</span></div><div class="lbl">Scenes shipped</div></div>
+      <div class="stat"><div class="num"><span data-count="60">0</span><span class="suf">fps</span></div><div class="lbl">Locked &amp; smooth</div></div>
+      <div class="stat"><div class="num"><span data-count="12">0</span><span class="suf">ms</span></div><div class="lbl">Avg. input lag</div></div>
+      <div class="stat"><div class="num"><span class="suf">∞</span></div><div class="lbl">Ways to scroll</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CLIP-PATH IMAGE REVEAL ===== -->
+<section class="reveal-img">
+  <div class="wrap">
+    <div class="frame" id="clip-frame">
+      <div class="clip-visual" id="clip-img" aria-hidden="true"></div>
+      <div class="cap">Built to be felt, not just seen.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== OUTRO ===== -->
+<section class="outro">
+  <span class="eyebrow" data-reveal="up">The end (scroll back up)</span>
+  <h2 class="display" data-reveal="up">Make it <span class="accent">move.</span></h2>
+  <a href="index.html" class="btn">Back to Mainframe <span>→</span></a>
+  <div class="foot">A scroll-driven demo by <a href="index.html">Mainframe</a></div>
+</section>
+
+<!-- Libraries -->
+<script src="https://cdn.jsdelivr.net/npm/lenis@1/dist/lenis.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/ScrollTrigger.min.js"></script>
+<script>
+(function(){
+  gsap.registerPlugin(ScrollTrigger);
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---- Lenis smooth scroll ---- */
+  var lenis = new Lenis({ duration:1.2, easing:function(t){return Math.min(1,1.001-Math.pow(2,-10*t));}, smoothWheel:true });
+  lenis.on('scroll', ScrollTrigger.update);
+  gsap.ticker.add(function(t){ lenis.raf(t*1000); });
+  gsap.ticker.lagSmoothing(0);
+
+  /* ---- scroll progress ---- */
+  var prog = document.getElementById('progress');
+  ScrollTrigger.create({ start:0, end:'max', onUpdate:function(self){ prog.style.transform = 'scaleX('+self.progress+')'; } });
+
+  /* ---- hero: split title into chars, intro + scale-out on scroll ---- */
+  var title = document.getElementById('hero-title');
+  if(title){
+    var txt = title.textContent; title.textContent='';
+    txt.split('').forEach(function(c){ var s=document.createElement('span'); s.className='ch'; s.textContent=c; title.appendChild(s); });
+    var chars = title.querySelectorAll('.ch');
+    if(!reduce){
+      gsap.from(chars,{ yPercent:120, opacity:0, duration:1, ease:'power4.out', stagger:0.05, delay:0.15 });
+      gsap.from('.hero-eyebrow',{ opacity:0, y:20, duration:0.8, delay:0.1 });
+      gsap.from('.hero-sub',{ opacity:0, y:24, duration:0.9, delay:0.6 });
+      // scale + fade the hero out as you scroll past it
+      gsap.to('.hero h1, .hero-sub, .hero-eyebrow',{
+        yPercent:-30, scale:0.85, opacity:0, ease:'none',
+        scrollTrigger:{ trigger:'.hero', start:'top top', end:'bottom top', scrub:true }
+      });
+      gsap.to('#hero-glow',{ scale:1.6, opacity:0, ease:'none',
+        scrollTrigger:{ trigger:'.hero', start:'top top', end:'bottom top', scrub:true }});
+    }
+  }
+
+  /* ---- parallax shapes ---- */
+  if(!reduce){
+    document.querySelectorAll('[data-speed]').forEach(function(el){
+      var sp = parseFloat(el.getAttribute('data-speed'));
+      gsap.to(el,{ yPercent: sp*100, ease:'none',
+        scrollTrigger:{ trigger:el.closest('section'), start:'top bottom', end:'bottom top', scrub:true }});
+    });
+  }
+
+  /* ---- reveals (varied per type) ---- */
+  function reveal(el){
+    var type = el.getAttribute('data-reveal');
+    var st = { trigger:el, start:'top 85%', toggleActions:'play none none none' };
+    if(reduce){ return; }
+    if(type==='lines'){
+      // word-by-word rise out of clip
+      var words = el.textContent.trim().split(/\s+/);
+      // preserve inner accent spans: only split if no child elements
+      if(el.children.length===0){
+        el.textContent='';
+        words.forEach(function(w){ var o=document.createElement('span'); o.style.display='inline-block'; o.style.overflow='hidden'; o.style.verticalAlign='top';
+          var i=document.createElement('span'); i.style.display='inline-block'; i.textContent=w; o.appendChild(i); el.appendChild(o); el.appendChild(document.createTextNode(' '));
+        });
+        gsap.from(el.querySelectorAll('span span'),{ yPercent:110, duration:0.9, ease:'power4.out', stagger:0.08, scrollTrigger:st });
+      } else {
+        gsap.from(el,{ y:40, opacity:0, duration:1, ease:'power3.out', scrollTrigger:st });
+      }
+    } else if(type==='rise'){
+      gsap.from(el,{ y:60, opacity:0, duration:0.9, ease:'power3.out', scrollTrigger:st });
+    } else { // up
+      gsap.from(el,{ y:34, opacity:0, duration:0.8, ease:'power3.out', scrollTrigger:st });
+    }
+  }
+  // stagger the feature grid as a group
+  var feats = gsap.utils.toArray('.feat[data-reveal]');
+  if(feats.length && !reduce){
+    gsap.from(feats,{ y:60, opacity:0, duration:0.9, ease:'power3.out', stagger:0.1,
+      scrollTrigger:{ trigger:'.feat-grid', start:'top 82%', toggleActions:'play none none none' }});
+  }
+  document.querySelectorAll('[data-reveal]').forEach(function(el){ if(!el.classList.contains('feat')) reveal(el); });
+
+  /* ---- pinned horizontal marquee (scroll-linked) ---- */
+  var row = document.getElementById('marquee-row');
+  if(row && !reduce){
+    var mq = gsap.to(row,{ x:function(){ return -(row.scrollWidth/2); }, ease:'none' });
+    ScrollTrigger.create({
+      trigger:'#marquee', start:'top top', end:'+=120%', pin:true, scrub:1, animation:mq, invalidateOnRefresh:true, anticipatePin:1
+    });
+  }
+
+  /* ---- count up stats ---- */
+  document.querySelectorAll('[data-count]').forEach(function(el){
+    var target = parseFloat(el.getAttribute('data-count'));
+    var obj={v:0};
+    gsap.to(obj,{ v:target, duration:2, ease:'power2.out',
+      scrollTrigger:{ trigger:el, start:'top 88%', toggleActions:'play none none none' },
+      onUpdate:function(){ el.textContent = Math.round(obj.v); },
+      onComplete:function(){ el.textContent = target; } });
+  });
+
+  /* ---- clip-path image reveal + inner parallax ---- */
+  var frame=document.getElementById('clip-frame'), cimg=document.getElementById('clip-img');
+  if(frame && !reduce){
+    gsap.fromTo(frame,{ clipPath:'inset(12% 12% 12% 12%)' },{ clipPath:'inset(0% 0% 0% 0%)', ease:'none',
+      scrollTrigger:{ trigger:frame, start:'top 85%', end:'top 30%', scrub:true }});
+    gsap.fromTo(cimg,{ yPercent:-10 },{ yPercent:0, ease:'none',
+      scrollTrigger:{ trigger:frame, start:'top bottom', end:'bottom top', scrub:true }});
+  }
+
+  window.addEventListener('load', function(){ ScrollTrigger.refresh(); });
+})();
+</script>
+</body>
+</html>

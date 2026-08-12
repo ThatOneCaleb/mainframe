@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mainframe — Websites Engineered with Intent</title>
+<meta name="description" content="Mainframe builds immersive web experiences for brands that refuse to blend in. Design, development, animation — every detail intentional.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ========== SCROLL PROGRESS (lusion.co) ========== -->
+<div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+<!-- ========== PRELOADER ========== -->
+<div id="loader">
+  <div class="loader-scanline"></div>
+  <div class="loader-grid"></div>
+  <div class="loader-inner">
+    <div class="loader-logo-mark">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="120" height="120" class="loader-mark-svg">
+        <defs>
+          <linearGradient id="lg-loader" gradientUnits="userSpaceOnUse" x1="50" y1="110" x2="50" y2="-10">
+            <stop offset="0%" stop-color="#0A84FF"/>
+            <stop offset="100%" stop-color="#00F076"/>
+          </linearGradient>
+        </defs>
+        <g>
+          <circle class="loader-piece" style="--idx:0;--dx:33.8px;--dy:-19.5px;--dr:-45deg;" stroke="url(#lg-loader)" stroke-width="6" stroke-linecap="square" vector-effect="non-scaling-stroke" fill="none" stroke-opacity="0.25" stroke-dasharray="1 2" cx="50" cy="52" r="32"/>
+          <line class="loader-piece" style="--idx:1;--dx:32px;--dy:20.4px;--dr:28deg;" stroke="url(#lg-loader)" stroke-width="6" stroke-linecap="square" vector-effect="non-scaling-stroke" fill="none" x1="50" y1="45" x2="50" y2="24.5"/>
+          <line class="loader-piece" style="--idx:2;--dx:-3.2px;--dy:36.9px;--dr:11deg;" stroke="url(#lg-loader)" stroke-width="6" stroke-linecap="square" vector-effect="non-scaling-stroke" fill="none" x1="56.06" y1="55.5" x2="73.82" y2="65.75"/>
+          <line class="loader-piece" style="--idx:3;--dx:-33.3px;--dy:13.8px;--dr:-6deg;" stroke="url(#lg-loader)" stroke-width="6" stroke-linecap="square" vector-effect="non-scaling-stroke" fill="none" x1="43.94" y1="55.5" x2="26.18" y2="65.75"/>
+          <circle class="loader-ping" cx="50" cy="52" r="2.4" fill="none" stroke="#00F076" stroke-width="0.7" stroke-opacity="0.85"/>
+          <circle class="loader-ping-dot" cx="50" cy="52" r="2.4" fill="#00F076" opacity="0.55"/>
+          <circle class="loader-piece" style="--idx:4;--dx:-32.9px;--dy:12px;--dr:-23deg;" stroke="url(#lg-loader)" stroke-width="6" stroke-linecap="square" vector-effect="non-scaling-stroke" fill="none" cx="50" cy="52" r="7"/>
+          <circle class="loader-piece" style="--idx:5;--dx:-25.1px;--dy:-23px;--dr:-40deg;" fill="url(#lg-loader)" stroke="none" cx="50" cy="52" r="2.45"/>
+          <polygon class="loader-piece" style="--idx:6;--dx:8.5px;--dy:-31.9px;--dr:33deg;" fill="url(#lg-loader)" stroke="none" points="50,14.5 55.5,24.4 44.5,24.4"/>
+          <rect class="loader-piece" style="--idx:7;--dx:9.6px;--dy:-30.5px;--dr:16deg;" fill="url(#lg-loader)" stroke="none" x="73.21" y="63.5" width="9" height="9"/>
+          <rect class="loader-piece" style="--idx:8;--dx:30.5px;--dy:-5.4px;--dr:-1deg;" fill="url(#lg-loader)" stroke="none" x="17.79" y="63.5" width="9" height="9"/>
+        </g>
+      </svg>
+    </div>
+    <div class="loader-brand" data-text="MAINFRAME">MAINFRAME</div>
+    <div class="loader-status" id="loader-status">INITIALIZING SYSTEMS</div>
+    <div class="loader-bar-track">
+      <div class="loader-bar" id="loader-bar"></div>
+    </div>
+    <div class="loader-meta">
+      <span class="loader-percent" id="loader-percent">000</span>
+      <span class="loader-label">SYS.BOOT</span>
+    </div>
+  </div>
+  <div class="loader-corners">
+    <span class="corner corner-tl"></span>
+    <span class="corner corner-tr"></span>
+    <span class="corner corner-bl"></span>
+    <span class="corner corner-br"></span>
+  </div>
+</div>
+
+<!-- ========== NAVIGATION ========== -->
+<nav class="site-nav" id="site-nav">
+  <a href="#" class="nav-logo">MAINFRAME</a>
+  <div class="nav-links">
+    <a href="#hero" class="nav-link" data-scroll data-scramble>Home</a>
+    <a href="#intro" class="nav-link" data-scroll data-scramble>About</a>
+    <a href="work.html" class="nav-link" data-scramble>Work</a>
+    <a href="#contact" class="nav-link" data-scroll data-scramble>Contact</a>
+  </div>
+  <a href="mailto:hello@mainframe.studio" class="nav-cta" data-scramble>Let's talk</a>
+  <button class="nav-toggle" id="nav-toggle" aria-label="Toggle menu">
+    <span></span>
+    <span></span>
+  </button>
+</nav>
+
+<!-- Mobile Menu Overlay -->
+<div class="mobile-menu" id="mobile-menu">
+  <a href="#hero" class="mobile-link" data-scroll>Home</a>
+  <a href="#intro" class="mobile-link" data-scroll>About</a>
+  <a href="work.html" class="mobile-link">Work</a>
+  <a href="#contact" class="mobile-link" data-scroll>Contact</a>
+  <a href="mailto:hello@mainframe.studio" class="mobile-link mobile-cta">Let's talk</a>
+</div>
+
+<!-- ========== HERO ========== -->
+<section class="hero" id="hero" data-nav-theme="dark">
+  <canvas id="hero-canvas"></canvas>
+  <div class="hero-content">
+    <div class="hero-logo-mark">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="64" height="64">
+        <defs>
+          <linearGradient id="lg-hero" gradientUnits="userSpaceOnUse" x1="50" y1="110" x2="50" y2="-10">
+            <stop offset="0%" stop-color="#0A84FF"/>
+            <stop offset="100%" stop-color="#00F076"/>
+          </linearGradient>
+        </defs>
+        <circle stroke="url(#lg-hero)" stroke-width="6" stroke-linecap="square" vector-effect="non-scaling-stroke" fill="none" stroke-opacity="0.25" stroke-dasharray="1 2" cx="50" cy="52" r="32"/>
+        <line stroke="url(#lg-hero)" stroke-width="6" stroke-linecap="square" vector-effect="non-scaling-stroke" fill="none" x1="50" y1="45" x2="50" y2="24.5"/>
+        <line stroke="url(#lg-hero)" stroke-width="6" stroke-linecap="square" vector-effect="non-scaling-stroke" fill="none" x1="56.06" y1="55.5" x2="73.82" y2="65.75"/>
+        <line stroke="url(#lg-hero)" stroke-width="6" stroke-linecap="square" vector-effect="non-scaling-stroke" fill="none" x1="43.94" y1="55.5" x2="26.18" y2="65.75"/>
+        <circle stroke="url(#lg-hero)" stroke-width="6" stroke-linecap="square" vector-effect="non-scaling-stroke" fill="none" cx="50" cy="52" r="7"/>
+        <circle fill="url(#lg-hero)" cx="50" cy="52" r="2.45"/>
+        <polygon fill="url(#lg-hero)" points="50,14.5 55.5,24.4 44.5,24.4"/>
+        <rect fill="url(#lg-hero)" x="73.21" y="63.5" width="9" height="9"/>
+        <rect fill="url(#lg-hero)" x="17.79" y="63.5" width="9" height="9"/>
+      </svg>
+    </div>
+    <span class="section-label">001 / Digital Studio</span>
+    <h1 class="hero-heading" id="hero-heading">
+      <span class="word">We</span>
+      <span class="word">build</span>
+      <span class="word">immersive</span>
+      <span class="word">web</span>
+      <span class="word">experiences</span>
+      <span class="word">that</span>
+      <span class="word">make</span>
+      <span class="word">brands</span>
+      <span class="word">impossible</span>
+      <span class="word">to</span>
+      <span class="word">ignore</span>
+    </h1>
+  </div>
+  <!-- Lusion-style bottom bar with cross markers -->
+  <div class="hero-bottom-bar" id="hero-bottom-bar">
+    <span class="cross"></span>
+    <span class="cross"></span>
+    <div class="hero-scroll-ticker">
+      <span>Scroll to explore</span>
+      <span class="ticker-arrow">↓</span>
+    </div>
+    <span class="cross"></span>
+    <span class="cross"></span>
+  </div>
+</section>
+
+<!-- ========== MARQUEE BAND ========== -->
+<div class="marquee-band">
+  <div class="marquee-track">
+    <div class="marquee-item"><span class="marquee-text">Mainframe</span><span class="marquee-dot"></span><span class="marquee-text">Websites Engineered with Intent</span><span class="marquee-dot"></span><span class="marquee-accent">WebGL</span><span class="marquee-dot"></span><span class="marquee-text">Three.js</span><span class="marquee-dot"></span><span class="marquee-text">GSAP</span><span class="marquee-dot"></span><span class="marquee-accent">Scroll-Driven</span><span class="marquee-dot"></span><span class="marquee-text">Interactive 3D</span><span class="marquee-dot"></span><span class="marquee-text">Motion Design</span><span class="marquee-dot"></span><span class="marquee-accent">AI-Powered</span><span class="marquee-dot"></span><span class="marquee-text">Custom Code</span><span class="marquee-dot"></span><span class="marquee-text">No Templates</span><span class="marquee-dot"></span></div>
+    <div class="marquee-item"><span class="marquee-text">Mainframe</span><span class="marquee-dot"></span><span class="marquee-text">Websites Engineered with Intent</span><span class="marquee-dot"></span><span class="marquee-accent">WebGL</span><span class="marquee-dot"></span><span class="marquee-text">Three.js</span><span class="marquee-dot"></span><span class="marquee-text">GSAP</span><span class="marquee-dot"></span><span class="marquee-accent">Scroll-Driven</span><span class="marquee-dot"></span><span class="marquee-text">Interactive 3D</span><span class="marquee-dot"></span><span class="marquee-text">Motion Design</span><span class="marquee-dot"></span><span class="marquee-accent">AI-Powered</span><span class="marquee-dot"></span><span class="marquee-text">Custom Code</span><span class="marquee-dot"></span><span class="marquee-text">No Templates</span><span class="marquee-dot"></span></div>
+  </div>
+</div>
+
+<!-- ========== INTRO / MISSION ========== -->
+<section class="section section-dark intro" id="intro" data-nav-theme="dark">
+  <div class="section-inner">
+    <h2 class="heading-xl" data-rollup>Websites Engineered<br>with <span class="text-gradient">Intent</span></h2>
+    <p class="body-text reveal-el">We design and build high-performance websites for businesses ready to compete at a higher level. Every layout, interaction, and detail is deliberate — designed to establish credibility, drive results, and outperform the competition.</p>
+    <a href="#services" class="text-link reveal-el" data-scroll>Our Approach <span class="arrow">→</span></a>
+
+    <!-- Animated approach timeline -->
+    <div class="approach-flow" id="approach-flow">
+      <div class="approach-track" aria-hidden="true">
+        <span class="approach-track-fill"></span>
+        <span class="approach-pulse"></span>
+      </div>
+      <ol class="approach-steps">
+        <li class="approach-step">
+          <span class="approach-step-dot"></span>
+          <span class="approach-step-no">01</span>
+          <h3 class="approach-step-title">Discover</h3>
+          <p class="approach-step-text">We map your goals, audience, and the edge that sets you apart — before a pixel is drawn.</p>
+        </li>
+        <li class="approach-step">
+          <span class="approach-step-dot"></span>
+          <span class="approach-step-no">02</span>
+          <h3 class="approach-step-title">Design</h3>
+          <p class="approach-step-text">Art direction, typography, and a motion language built for your brand — never a template.</p>
+        </li>
+        <li class="approach-step">
+          <span class="approach-step-dot"></span>
+          <span class="approach-step-no">03</span>
+          <h3 class="approach-step-title">Build</h3>
+          <p class="approach-step-text">Hand-written, performant code — Three.js, GSAP, and Lenis orchestrated for 60fps.</p>
+        </li>
+        <li class="approach-step">
+          <span class="approach-step-dot"></span>
+          <span class="approach-step-no">04</span>
+          <h3 class="approach-step-title">Launch</h3>
+          <p class="approach-step-text">We ship, measure, and refine — until the work is impossible to ignore and the numbers move.</p>
+        </li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ========== FEATURED WORK ========== -->
+<section class="section section-dark work" id="work" data-nav-theme="dark">
+  <!-- Meteor shower (21st.dev-inspired, vanilla) -->
+  <div class="meteor-layer meteor-layer--work" data-fx="meteors" data-count="16" aria-hidden="true"></div>
+  <div class="section-inner">
+    <span class="section-label reveal-el">002 / Selected Work</span>
+    <h2 class="heading-lg" data-rollup>Selected Work</h2>
+    <p class="body-text body-sub reveal-el">Real websites we've designed and built for businesses across Michigan and beyond — every one custom, fast, and engineered to convert.</p>
+
+    <div class="project-grid">
+      <a href="https://omega-industries-website.vercel.app" class="project-card reveal-el" data-fx="spot-tilt" data-fx-tilt data-fx-tilt-max="5" target="_blank" rel="noopener">
+        <div class="project-img-wrap" data-depth style="--z:28px;">
+          <img src="covers/omega.png" alt="Omega Industries website" class="project-img" loading="lazy">
+          <div class="project-overlay">
+            <span>Visit site →</span>
+          </div>
+        </div>
+        <h3 class="project-title">Omega Industries</h3>
+        <span class="project-tags">Three.js • Scroll Video • SEO</span>
+      </a>
+
+      <a href="https://grill-one-eleven.vercel.app" class="project-card reveal-el" data-fx="spot-tilt" data-fx-tilt data-fx-tilt-max="5" target="_blank" rel="noopener">
+        <div class="project-img-wrap" data-depth style="--z:28px;">
+          <img src="covers/grill-one-eleven.png" alt="Grill One Eleven website" class="project-img" loading="lazy">
+          <div class="project-overlay">
+            <span>Visit site →</span>
+          </div>
+        </div>
+        <h3 class="project-title">Grill One Eleven</h3>
+        <span class="project-tags">Restaurant • Menu • Reservations</span>
+      </a>
+
+      <a href="https://custard-by-the-dam.vercel.app" class="project-card reveal-el" data-fx="spot-tilt" data-fx-tilt data-fx-tilt-max="5" target="_blank" rel="noopener">
+        <div class="project-img-wrap" data-depth style="--z:28px;">
+          <img src="covers/custard.png" alt="Custard by the Dam website" class="project-img" loading="lazy">
+          <div class="project-overlay">
+            <span>Visit site →</span>
+          </div>
+        </div>
+        <h3 class="project-title">Custard by the Dam</h3>
+        <span class="project-tags">Dessert • Seasonal Menu</span>
+      </a>
+
+      <a href="https://peppermill-cafe.vercel.app" class="project-card reveal-el" data-fx="spot-tilt" data-fx-tilt data-fx-tilt-max="5" target="_blank" rel="noopener">
+        <div class="project-img-wrap" data-depth style="--z:28px;">
+          <img src="covers/peppermill.png" alt="Peppermill Cafe website" class="project-img" loading="lazy">
+          <div class="project-overlay">
+            <span>Visit site →</span>
+          </div>
+        </div>
+        <h3 class="project-title">Peppermill Café</h3>
+        <span class="project-tags">Café • Local • Menu</span>
+      </a>
+
+      <a href="https://digbys-deli.vercel.app" class="project-card reveal-el" data-fx="spot-tilt" data-fx-tilt data-fx-tilt-max="5" target="_blank" rel="noopener">
+        <div class="project-img-wrap" data-depth style="--z:28px;">
+          <img src="covers/digbys.png" alt="Digby's Deli website" class="project-img" loading="lazy">
+          <div class="project-overlay">
+            <span>Visit site →</span>
+          </div>
+        </div>
+        <h3 class="project-title">Digby's Deli</h3>
+        <span class="project-tags">Deli • Online Ordering</span>
+      </a>
+
+      <a href="https://bostwick-lake-bakery.vercel.app" class="project-card reveal-el" data-fx="spot-tilt" data-fx-tilt data-fx-tilt-max="5" target="_blank" rel="noopener">
+        <div class="project-img-wrap" data-depth style="--z:28px;">
+          <img src="covers/bostwick.png" alt="Bostwick Lake Bakery website" class="project-img" loading="lazy">
+          <div class="project-overlay">
+            <span>Visit site →</span>
+          </div>
+        </div>
+        <h3 class="project-title">Bostwick Lake Bakery</h3>
+        <span class="project-tags">Bakery • Rockford, MI</span>
+      </a>
+    </div>
+
+    <a href="work.html" class="text-link reveal-el">See all projects <span class="arrow">→</span></a>
+  </div>
+</section>
+
+<!-- ========== INTERACTIVE MARQUEE ========== -->
+<section class="particle-text-section" id="particle-text" data-nav-theme="dark">
+  <canvas id="particle-text-canvas"></canvas>
+  <div class="particle-text-hint">
+    <span>move your cursor to interact</span>
+  </div>
+</section>
+
+<!-- ========== INTERACTIVE 3D PHYSICS ========== -->
+<section class="physics-section" id="physics-playground" data-nav-theme="dark">
+  <canvas id="physics-canvas"></canvas>
+  <div class="physics-overlay">
+    <h2 class="physics-heading">
+      We build interactive<br>experiences that <span class="text-gradient">feel alive</span>
+    </h2>
+  </div>
+</section>
+
+<!-- ========== STORY SCROLL — OUR PROCESS ========== -->
+<div class="flow-art" id="flow-art">
+
+  <section class="flow-section" data-nav-theme="dark" style="background-color: var(--color-dark); color: #fff;">
+    <div class="flow-inner">
+      <p class="flow-label">01 — Discovery</p>
+      <hr class="flow-rule flow-rule-light">
+      <h2 class="flow-heading">Listen.<br>Learn.<br>Define.</h2>
+      <hr class="flow-rule flow-rule-light">
+      <p class="flow-body">Every great website starts with understanding. We dig into your business, your audience, and your goals — so every decision that follows is backed by intent, not guesswork.</p>
+    </div>
+  </section>
+
+  <section class="flow-section" data-nav-theme="dark" style="background-color: #0A84FF; color: #fff;">
+    <div class="flow-inner">
+      <p class="flow-label">02 — Design</p>
+      <hr class="flow-rule flow-rule-light">
+      <h2 class="flow-heading">Craft.<br>Refine.<br>Perfect.</h2>
+      <hr class="flow-rule flow-rule-light">
+      <p class="flow-body">We design interfaces that feel premium from the first pixel. Typography, spacing, color, motion — every detail is considered, every surface intentional.</p>
+      <hr class="flow-rule flow-rule-light">
+      <div class="flow-cols">
+        <div class="flow-col-item">
+          <p class="flow-col-title">UI/UX</p>
+          <p class="flow-col-desc">Intuitive layouts that guide users exactly where they need to go.</p>
+        </div>
+        <div class="flow-col-item">
+          <p class="flow-col-title">Motion</p>
+          <p class="flow-col-desc">Purposeful animation that adds meaning, not distraction.</p>
+        </div>
+        <div class="flow-col-item">
+          <p class="flow-col-title">Identity</p>
+          <p class="flow-col-desc">Visual systems that make your brand unmistakable.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="flow-section" data-nav-theme="dark" style="background-color: #0C0C0F; color: #fff;">
+    <div class="flow-inner">
+      <p class="flow-label">03 — Develop</p>
+      <hr class="flow-rule flow-rule-light">
+      <h2 class="flow-heading">Build.<br>Optimize.<br>Ship.</h2>
+      <hr class="flow-rule flow-rule-light">
+      <p class="flow-body">AI-powered, no templates, no page builders. We write clean, performant code that loads fast, runs smooth, and scales with your business.</p>
+      <hr class="flow-rule flow-rule-light">
+      <div class="flow-cols">
+        <div class="flow-col-item">
+          <p class="flow-col-title">Frontend</p>
+          <p class="flow-col-desc">Modern frameworks, custom animations, pixel-perfect execution.</p>
+        </div>
+        <div class="flow-col-item">
+          <p class="flow-col-title">Performance</p>
+          <p class="flow-col-desc">Sub-2 second load times. Every millisecond matters.</p>
+        </div>
+        <div class="flow-col-item">
+          <p class="flow-col-title">WebGL</p>
+          <p class="flow-col-desc">Immersive 3D and shader effects that set you apart.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="flow-section" data-nav-theme="dark" style="background-color: #00F076; color: #0C0C0F;">
+    <div class="flow-inner">
+      <p class="flow-label" style="color: #0C0C0F;">04 — Launch</p>
+      <hr class="flow-rule flow-rule-dark">
+      <h2 class="flow-heading">Go.<br>Live.<br>Now.</h2>
+      <hr class="flow-rule flow-rule-dark">
+      <p class="flow-body">Your site goes live, fully tested, fully optimized. But we don't disappear — we stick around to make sure everything performs exactly as intended.</p>
+    </div>
+  </section>
+
+</div>
+
+<!-- ========== PHILOSOPHY ========== -->
+<section class="section section-light philosophy" id="philosophy" data-nav-theme="light">
+  <div class="section-inner">
+    <h2 class="heading-xl" data-rollup>Your website is your first impression.<br>We make sure it's the <span class="text-gradient-dark">right one.</span></h2>
+
+    <div class="philosophy-grid reveal-el">
+      <div class="philosophy-col">
+        <p class="body-text">We don't chase trends or produce work that looks like everyone else. We focus on creating visually distinctive digital experiences that reflect your brand, engage your audience, and make people remember what they saw.</p>
+        <p class="body-text">Our process blends creative direction, technical craft, and interactive development to build tailored digital experiences that feel original, polished, and built for impact.</p>
+      </div>
+      <div class="philosophy-col philosophy-values">
+        <div class="value-item reveal-el">
+          <span class="value-number">01</span>
+          <div class="value-content">
+            <h4 class="value-title">Zero Templates</h4>
+            <p class="value-desc">Every site is built from scratch. No themes, no page builders, no shortcuts.</p>
+          </div>
+        </div>
+        <div class="value-item reveal-el">
+          <span class="value-number">02</span>
+          <div class="value-content">
+            <h4 class="value-title">Performance First</h4>
+            <p class="value-desc">Fast load times, smooth animations, and optimized code — because speed is a feature.</p>
+          </div>
+        </div>
+        <div class="value-item reveal-el">
+          <span class="value-number">03</span>
+          <div class="value-content">
+            <h4 class="value-title">Built to Convert</h4>
+            <p class="value-desc">Every design decision serves a purpose — guiding visitors toward action.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="philosophy-stats reveal-el">
+      <div class="stat-item">
+        <span class="stat-number" data-count="100" data-suffix="%">0%</span>
+        <span class="stat-label">Custom Code</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-number" data-count="0" data-prefix="">0</span>
+        <span class="stat-label">Templates Used</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-number" data-count="2" data-prefix="&lt;" data-suffix="s">2s</span>
+        <span class="stat-label">Load Time Target</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-number">∞</span>
+        <span class="stat-label">Attention to Detail</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== SERVICES ========== -->
+<section class="section section-light services" id="services" data-nav-theme="light">
+  <div class="section-inner">
+    <span class="section-label reveal-el">003 / What We Do</span>
+    <h2 class="heading-lg" data-rollup>Expertise</h2>
+
+    <div class="services-grid">
+      <div class="service-tab reveal-el" data-service="strategy">
+        <button class="service-trigger" aria-expanded="false">
+          <span class="service-letter">01</span>
+          <span class="service-name">Strategy</span>
+          <span class="service-toggle">+</span>
+        </button>
+        <div class="service-content">
+          <ul>
+            <li>Discovery & Research</li>
+            <li>Creative Direction</li>
+            <li>Digital Strategy</li>
+            <li>Brand Positioning</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="service-tab reveal-el" data-service="design">
+        <button class="service-trigger" aria-expanded="false">
+          <span class="service-letter">02</span>
+          <span class="service-name">Design</span>
+          <span class="service-toggle">+</span>
+        </button>
+        <div class="service-content">
+          <ul>
+            <li>UI/UX Design</li>
+            <li>Motion Design</li>
+            <li>Interactive Design</li>
+            <li>Visual Identity</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="service-tab reveal-el" data-service="development">
+        <button class="service-trigger" aria-expanded="false">
+          <span class="service-letter">03</span>
+          <span class="service-name">Development</span>
+          <span class="service-toggle">+</span>
+        </button>
+        <div class="service-content">
+          <ul>
+            <li>Frontend Development</li>
+            <li>WebGL & Three.js</li>
+            <li>Performance Optimization</li>
+            <li>CMS Integration</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="service-tab reveal-el" data-service="animation">
+        <button class="service-trigger" aria-expanded="false">
+          <span class="service-letter">04</span>
+          <span class="service-name">Animation</span>
+          <span class="service-toggle">+</span>
+        </button>
+        <div class="service-content">
+          <ul>
+            <li>Motion Graphics</li>
+            <li>3D Animation</li>
+            <li>Scroll-Driven Effects</li>
+            <li>Micro-Interactions</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== CTA ========== -->
+<section class="section section-dark cta-section" id="contact" data-nav-theme="dark">
+  <!-- Lamp Effect -->
+  <div class="lamp" id="lamp">
+    <div class="lamp-glow-area">
+      <div class="lamp-cone lamp-cone-left"></div>
+      <div class="lamp-cone lamp-cone-right"></div>
+      <div class="lamp-blur-bg"></div>
+      <div class="lamp-blur-mid"></div>
+      <div class="lamp-orb"></div>
+      <div class="lamp-orb-soft"></div>
+      <div class="lamp-line"></div>
+      <div class="lamp-ceiling"></div>
+    </div>
+  </div>
+  <div class="section-inner section-center cta-content">
+    <span class="section-label reveal-el">004 / Get Started</span>
+    <h2 class="heading-xl" data-spread>Ready to <span class="text-gradient">elevate</span> your<br>business online?</h2>
+    <a href="mailto:hello@mainframe.studio" class="btn btn-accent btn-beam reveal-el" data-scramble><span class="shimmer-text">Start a Project</span></a>
+  </div>
+</section>
+
+<!-- ========== FOOTER ========== -->
+<footer class="site-footer" data-nav-theme="dark">
+  <div class="footer-top">
+    <div class="footer-brand">
+      <span class="footer-logo">MAINFRAME</span>
+      <p class="footer-tagline">Websites engineered with intent.</p>
+    </div>
+    <div class="footer-nav">
+      <span class="footer-heading">Navigation</span>
+      <a href="#hero" data-scroll>Home</a>
+      <a href="#intro" data-scroll>About</a>
+      <a href="work.html">Work</a>
+      <a href="#contact" data-scroll>Contact</a>
+    </div>
+    <div class="footer-contact">
+      <span class="footer-heading">Contact</span>
+      <a href="mailto:hello@mainframe.studio">hello@mainframe.studio</a>
+    </div>
+    <div class="footer-social">
+      <span class="footer-heading">Social</span>
+      <a href="#" target="_blank" rel="noopener">Twitter / X</a>
+      <a href="#" target="_blank" rel="noopener">Instagram</a>
+      <a href="#" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>&copy; 2026 Mainframe. All rights reserved.</span>
+  </div>
+</footer>
+
+<!-- Libraries -->
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1/dist/lenis.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/cannon.js/0.6.2/cannon.min.js"></script>
+
+<!-- App Scripts -->
+<script src="js/three-hero.js"></script>
+<script src="js/particle-text.js"></script>
+<script src="js/physics-toruses.js"></script>
+<script src="js/text-scramble.js"></script>
+<script src="js/app.js"></script>
+<script src="js/fx.js"></script>
+</body>
+</html>

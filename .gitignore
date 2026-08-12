@@ -1,0 +1,18 @@
+# vercel / secrets
+.vercel
+.env*
+*.log
+
+# dependencies
+node_modules/
+
+# local dev + capture artifacts
+temporary screenshots/
+reference-capture/
+template-reference/
+
+# local editor tooling
+.claude/
+
+# os
+.DS_Store

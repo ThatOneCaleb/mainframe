@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Selected Work — Mainframe</title>
+<meta name="description" content="Selected work from Mainframe — immersive, interactive websites engineered for brands that refuse to blend in.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/work.css">
+</head>
+<body class="work-page">
+
+<!-- Scroll progress -->
+<div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+<!-- Custom cursor -->
+<div class="cursor" id="cursor" aria-hidden="true"></div>
+<div class="cursor-dot" id="cursor-dot" aria-hidden="true"></div>
+
+<!-- ========== NAVIGATION ========== -->
+<nav class="site-nav" id="site-nav">
+  <a href="index.html" class="nav-logo">MAINFRAME</a>
+  <div class="nav-links">
+    <a href="index.html#hero" class="nav-link" data-scramble>Home</a>
+    <a href="index.html#intro" class="nav-link" data-scramble>About</a>
+    <a href="work.html" class="nav-link is-current" data-scramble>Work</a>
+    <a href="index.html#contact" class="nav-link" data-scramble>Contact</a>
+  </div>
+  <a href="mailto:hello@mainframe.studio" class="nav-cta" data-scramble>Let's talk</a>
+  <button class="nav-toggle" id="nav-toggle" aria-label="Toggle menu">
+    <span></span>
+    <span></span>
+  </button>
+</nav>
+
+<!-- Mobile Menu Overlay -->
+<div class="mobile-menu" id="mobile-menu">
+  <a href="index.html#hero" class="mobile-link">Home</a>
+  <a href="index.html#intro" class="mobile-link">About</a>
+  <a href="work.html" class="mobile-link">Work</a>
+  <a href="index.html#contact" class="mobile-link">Contact</a>
+  <a href="mailto:hello@mainframe.studio" class="mobile-link mobile-cta">Let's talk</a>
+</div>
+
+<!-- ========== HERO ========== -->
+<header class="work-hero" data-nav-theme="dark">
+  <div class="work-hero-grid"></div>
+  <div class="work-hero-inner">
+    <span class="section-label">Selected Work — 2024 / 2026</span>
+    <h1 class="work-hero-title" data-rollup>Work that<br>refuses to<br><span class="text-gradient">blend in.</span></h1>
+  </div>
+  <div class="work-hero-foot">
+    <span class="cross"></span>
+    <p class="work-hero-sub">Six builds for brands that wanted to be impossible to ignore. Engineered with intent — every pixel, every interaction.</p>
+    <div class="work-hero-scroll" id="work-hero-scroll">
+      <span>Scroll</span>
+      <span class="scroll-arrow">↓</span>
+    </div>
+    <span class="cross"></span>
+  </div>
+</header>
+
+<!-- ========== MARQUEE ========== -->
+<div class="marquee-band marquee-band-light">
+  <div class="marquee-track">
+    <div class="marquee-item"><span class="marquee-text">Selected Work</span><span class="marquee-dot"></span><span class="marquee-text marquee-accent">Case Studies</span><span class="marquee-dot"></span><span class="marquee-text">Interactive</span><span class="marquee-dot"></span><span class="marquee-text">WebGL</span><span class="marquee-dot"></span><span class="marquee-text marquee-accent">Engineered</span><span class="marquee-dot"></span></div>
+    <div class="marquee-item"><span class="marquee-text">Selected Work</span><span class="marquee-dot"></span><span class="marquee-text marquee-accent">Case Studies</span><span class="marquee-dot"></span><span class="marquee-text">Interactive</span><span class="marquee-dot"></span><span class="marquee-text">WebGL</span><span class="marquee-dot"></span><span class="marquee-text marquee-accent">Engineered</span><span class="marquee-dot"></span></div>
+  </div>
+</div>
+
+<!-- ========== HORIZONTAL GALLERY (pinned) ========== -->
+<section class="h-track" id="h-track" data-nav-theme="dark">
+  <div class="h-track-head">
+    <span class="section-label">The Index</span>
+    <span class="h-track-hint">Scroll <span>→</span></span>
+  </div>
+  <div class="h-track-viewport">
+    <div class="h-track-inner" id="h-track-inner">
+
+      <a href="#case-nebula" class="h-panel" data-cursor="view">
+        <span class="h-panel-no">01</span>
+        <div class="h-panel-media" data-fx="spot-tilt" data-fx-tilt data-fx-tilt-max="7">
+          <img src="https://placehold.co/900x1100/0a0e1f/0A84FF?text=NEBULA" alt="Nebula" class="h-panel-img">
+        </div>
+        <div class="h-panel-meta">
+          <h3 class="h-panel-title">Nebula</h3>
+          <span class="h-panel-cat">Commerce Platform</span>
+        </div>
+      </a>
+
+      <a href="#case-atlas" class="h-panel" data-cursor="view">
+        <span class="h-panel-no">02</span>
+        <div class="h-panel-media" data-fx="spot-tilt" data-fx-tilt data-fx-tilt-max="7">
+          <img src="https://placehold.co/900x1100/0c1a14/00F076?text=ATLAS" alt="Atlas" class="h-panel-img">
+        </div>
+        <div class="h-panel-meta">
+          <h3 class="h-panel-title">Atlas</h3>
+          <span class="h-panel-cat">3D Product Configurator</span>
+        </div>
+      </a>
+
+      <a href="#case-pulse" class="h-panel" data-cursor="view">
+        <span class="h-panel-no">03</span>
+        <div class="h-panel-media" data-fx="spot-tilt" data-fx-tilt data-fx-tilt-max="7">
+          <img src="https://placehold.co/900x1100/14101e/8D9BB5?text=PULSE" alt="Pulse" class="h-panel-img">
+        </div>
+        <div class="h-panel-meta">
+          <h3 class="h-panel-title">Pulse</h3>
+          <span class="h-panel-cat">SaaS Product Site</span>
+        </div>
+      </a>
+
+      <a href="#case-monolith" class="h-panel" data-cursor="view">
+        <span class="h-panel-no">04</span>
+        <div class="h-panel-media" data-fx="spot-tilt" data-fx-tilt data-fx-tilt-max="7">
+          <img src="https://placehold.co/900x1100/1a1320/0A84FF?text=MONOLITH" alt="Monolith" class="h-panel-img">
+        </div>
+        <div class="h-panel-meta">
+          <h3 class="h-panel-title">Monolith</h3>
+          <span class="h-panel-cat">Brand & Identity</span>
+        </div>
+      </a>
+
+      <a href="#case-vector" class="h-panel" data-cursor="view">
+        <span class="h-panel-no">05</span>
+        <div class="h-panel-media" data-fx="spot-tilt" data-fx-tilt data-fx-tilt-max="7">
+          <img src="https://placehold.co/900x1100/0f1923/00F076?text=VECTOR" alt="Vector" class="h-panel-img">
+        </div>
+        <div class="h-panel-meta">
+          <h3 class="h-panel-title">Vector</h3>
+          <span class="h-panel-cat">Interactive Report</span>
+        </div>
+      </a>
+
+      <a href="#case-halo" class="h-panel" data-cursor="view">
+        <span class="h-panel-no">06</span>
+        <div class="h-panel-media" data-fx="spot-tilt" data-fx-tilt data-fx-tilt-max="7">
+          <img src="https://placehold.co/900x1100/161616/F4F5F7?text=HALO" alt="Halo" class="h-panel-img">
+        </div>
+        <div class="h-panel-meta">
+          <h3 class="h-panel-title">Halo</h3>
+          <span class="h-panel-cat">Launch Microsite</span>
+        </div>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<!-- ========== FLAGSHIP CASE STUDY ========== -->
+<section class="flagship section-dark" id="case-nebula" data-nav-theme="dark">
+  <div class="flagship-inner">
+    <div class="flagship-media" data-parallax data-fx="spot-tilt">
+      <img src="https://placehold.co/1200x800/0a0e1f/0A84FF?text=NEBULA+%E2%80%94+Case+Study" alt="Nebula case study" class="flagship-img">
+      <div class="flagship-media-overlay"></div>
+    </div>
+    <div class="flagship-content">
+      <span class="section-label">Featured Case — 01 / Nebula</span>
+      <h2 class="flagship-title" data-rollup>A storefront that<br>feels like a <span class="text-gradient">flagship.</span></h2>
+      <p class="flagship-body">We rebuilt Nebula's commerce experience from the ground up — a WebGL product stage, scroll-choreographed storytelling, and a checkout engineered to disappear. The result is a site that converts because it captivates.</p>
+      <div class="flagship-stats">
+        <div class="fstat">
+          <span class="fstat-num" data-count="182" data-suffix="%">0%</span>
+          <span class="fstat-label">Conversion lift</span>
+        </div>
+        <div class="fstat">
+          <span class="fstat-num" data-count="0.8" data-decimals="1" data-suffix="s">0s</span>
+          <span class="fstat-label">Time to interactive</span>
+        </div>
+        <div class="fstat">
+          <span class="fstat-num" data-count="3" data-suffix="x">0x</span>
+          <span class="fstat-label">Time on site</span>
+        </div>
+      </div>
+      <a href="mailto:hello@mainframe.studio" class="text-link flagship-cta" data-cursor="view">View the build <span class="arrow">→</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ========== CAPABILITIES STRIP ========== -->
+<section class="cap-strip section-dark" data-nav-theme="dark">
+  <div class="section-inner">
+    <span class="section-label reveal-el">How we build</span>
+    <h2 class="heading-lg" data-rollup>Every project, three disciplines<br>in lockstep.</h2>
+    <div class="cap-grid">
+      <div class="cap-item reveal-el">
+        <span class="cap-no">01</span>
+        <h3 class="cap-title">Design</h3>
+        <p class="cap-text">Art direction, typography, and motion language tailored to the brand — never a template.</p>
+      </div>
+      <div class="cap-item reveal-el">
+        <span class="cap-no">02</span>
+        <h3 class="cap-title">Engineering</h3>
+        <p class="cap-text">Hand-written, performant code. Three.js, GSAP, and Lenis orchestrated for 60fps.</p>
+      </div>
+      <div class="cap-item reveal-el">
+        <span class="cap-no">03</span>
+        <h3 class="cap-title">Interaction</h3>
+        <p class="cap-text">Scroll choreography, 3D, and micro-detail that make a site feel genuinely alive.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== CTA ========== -->
+<section class="work-cta section-dark" data-nav-theme="dark">
+  <div class="work-cta-inner">
+    <span class="section-label reveal-el">Get Started</span>
+    <h2 class="heading-xl" data-spread>Have something<br>worth remembering?</h2>
+    <a href="mailto:hello@mainframe.studio" class="btn btn-accent btn-beam" data-cursor="view"><span class="shimmer-text">Start a Project</span></a>
+  </div>
+</section>
+
+<!-- ========== FOOTER ========== -->
+<footer class="site-footer" data-nav-theme="dark">
+  <div class="footer-top">
+    <div class="footer-brand">
+      <span class="footer-logo">MAINFRAME</span>
+      <p class="footer-tagline">Websites engineered with intent.</p>
+    </div>
+    <div class="footer-nav">
+      <span class="footer-heading">Navigation</span>
+      <a href="index.html#hero">Home</a>
+      <a href="index.html#intro">About</a>
+      <a href="work.html">Work</a>
+      <a href="index.html#contact">Contact</a>
+    </div>
+    <div class="footer-contact">
+      <span class="footer-heading">Contact</span>
+      <a href="mailto:hello@mainframe.studio">hello@mainframe.studio</a>
+    </div>
+    <div class="footer-social">
+      <span class="footer-heading">Social</span>
+      <a href="#" target="_blank" rel="noopener">Twitter / X</a>
+      <a href="#" target="_blank" rel="noopener">Instagram</a>
+      <a href="#" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>&copy; 2026 Mainframe. All rights reserved.</span>
+  </div>
+</footer>
+
+<!-- Libraries -->
+<script src="https://cdn.jsdelivr.net/npm/lenis@1/dist/lenis.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/ScrollTrigger.min.js"></script>
+<script src="js/text-scramble.js"></script>
+<script src="js/work.js"></script>
+<script src="js/fx.js"></script>
+</body>
+</html>

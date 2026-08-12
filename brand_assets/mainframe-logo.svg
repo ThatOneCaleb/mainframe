@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" width="320" height="320">
+  <style><![CDATA[
+  .glow-wrap { transform-origin: 50% 50%; }
+  .mark-root { transform-origin: 50% 50%; transform-box: fill-box; }
+  .mark-root .piece {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  .mark-root.entering .piece {
+    animation: mf-assemble 1.5s cubic-bezier(.34,1.4,.5,1) both;
+    animation-delay: calc(var(--idx, 0) * 80ms);
+  }
+  svg.glitching .mark-root { animation: mf-glitch 1s steps(60, jump-end); }
+  svg.pulsing .mark-root .piece {
+    animation: mf-pulse 1s cubic-bezier(.5, 0, .5, 1) both;
+    animation-delay: calc(var(--idx, 0) * 90ms);
+  }
+  svg.clicked .mark-root { animation: mf-spin 0.8s cubic-bezier(.65,0,.35,1); }
+
+  .ping {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: mf-ping 1.8s cubic-bezier(0, 0, 0.2, 1) infinite;
+  }
+  .ping-2 { animation-delay: -0.90s; }
+  .ping-dot {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: mf-dot-breathe 0.90s ease-in-out infinite;
+  }
+
+  @keyframes mf-ping {
+    0%   { transform: scale(1);   opacity: 0.85; }
+    50%  { opacity: 0.4; }
+    100% { transform: scale(2.9); opacity: 0; }
+  }
+  @keyframes mf-dot-breathe {
+    0%, 100% { transform: scale(1);   opacity: 0.5; }
+    50%      { transform: scale(1.25); opacity: 0.75; }
+  }
+
+  @keyframes mf-assemble {
+    0%   { transform: translate(var(--dx,0), var(--dy,0)) rotate(var(--dr,0)) scale(.45); opacity: 0; }
+    55%  { opacity: 1; }
+    78%  { transform: translate(calc(var(--dx,0px) * -.08), calc(var(--dy,0px) * -.08)) rotate(calc(var(--dr,0deg) * -.1)) scale(1.04); }
+    100% { transform: translate(0,0) rotate(0) scale(1); opacity: 1; }
+  }
+  @keyframes mf-glitch {
+    0%   { transform: translate(0,0) skewX(0); filter: none; clip-path: none; }
+    3%   { transform: translate(14px,-5px) skewX(-12deg); filter: drop-shadow(-6px 0 0 rgba(255,40,90,.95)) drop-shadow(6px 0 0 rgba(0,210,255,.95)) hue-rotate(40deg) saturate(1.4); clip-path: inset(10% 0 55% 0); }
+    7%   { transform: translate(-16px,6px) skewX(14deg); filter: drop-shadow(7px 0 0 rgba(255,40,90,1)) drop-shadow(-7px 0 0 rgba(0,210,255,1)) hue-rotate(-50deg) saturate(1.6); clip-path: inset(55% 0 8% 0); }
+    11%  { transform: translate(10px,-8px) skewX(-9deg); filter: drop-shadow(-5px 2px 0 rgba(255,40,90,.9)) drop-shadow(5px -2px 0 rgba(0,210,255,.9)); clip-path: inset(30% 0 35% 0); }
+    15%  { transform: translate(-12px,7px) skewX(11deg); filter: drop-shadow(6px 0 0 rgba(255,40,90,.95)) drop-shadow(-6px 0 0 rgba(0,210,255,.95)) hue-rotate(70deg); clip-path: inset(5% 0 70% 0); }
+    19%  { transform: translate(8px,-3px) skewX(-6deg); filter: drop-shadow(-4px 0 0 rgba(255,40,90,.8)) drop-shadow(4px 0 0 rgba(0,210,255,.8)); clip-path: inset(70% 0 8% 0); }
+    23%  { transform: translate(-3px,2px); filter: none; clip-path: none; }
+    35%  { transform: translate(0,0); filter: none; clip-path: none; }
+    38%  { transform: translate(-20px,5px) skewX(15deg); filter: drop-shadow(-8px 0 0 rgba(255,40,90,1)) drop-shadow(8px 0 0 rgba(0,210,255,1)) hue-rotate(-80deg) saturate(2) brightness(1.3); clip-path: inset(12% 0 50% 0); }
+    42%  { transform: translate(17px,-8px) skewX(-11deg); filter: drop-shadow(7px -3px 0 rgba(255,40,90,.95)) drop-shadow(-7px 3px 0 rgba(0,210,255,.95)) hue-rotate(100deg); clip-path: inset(50% 0 12% 0); }
+    46%  { transform: translate(-14px,7px) skewX(12deg); filter: drop-shadow(-6px 0 0 rgba(255,40,90,.9)) drop-shadow(6px 0 0 rgba(0,210,255,.9)) hue-rotate(140deg); clip-path: inset(28% 0 42% 0); }
+    50%  { transform: translate(12px,-5px) skewX(-8deg); filter: drop-shadow(5px 0 0 rgba(255,40,90,.85)) drop-shadow(-5px 0 0 rgba(0,210,255,.85)); clip-path: inset(72% 0 5% 0); }
+    54%  { transform: translate(-5px,3px); filter: drop-shadow(3px 0 0 rgba(255,40,90,.6)) drop-shadow(-3px 0 0 rgba(0,210,255,.6)); clip-path: none; }
+    58%  { transform: translate(0,0); filter: none; }
+    72%  { transform: translate(6px,-3px) skewX(-5deg); filter: drop-shadow(-4px 0 0 rgba(255,40,90,.7)) drop-shadow(4px 0 0 rgba(0,210,255,.7)); }
+    76%  { transform: translate(-5px,2px); filter: none; }
+    80%, 100% { transform: translate(0,0) skewX(0); filter: none; clip-path: none; }
+  }
+  @keyframes mf-pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    40%      { opacity: 0.25; transform: scale(0.85); }
+    60%      { opacity: 0.25; transform: scale(0.85); }
+  }
+  @keyframes mf-spin {
+    0%   { transform: rotate(0deg); }
+    15%  { transform: rotate(-30deg); }
+    100% { transform: rotate(360deg); }
+  }]]></style>
+  <defs><filter id="mf-glow" x="-50%" y="-50%" width="200%" height="200%">
+    <feGaussianBlur stdDeviation="8.8" result="b"/>
+    <feFlood flood-color="#0A84FF" flood-opacity="0.34"/>
+    <feComposite in2="b" operator="in" result="g"/>
+    <feMerge><feMergeNode in="g"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter></defs>
+  <rect width="100%" height="100%" fill="#0C0C0F"/>
+  <g class="glow-wrap" filter="url(#mf-glow)" transform="rotate(0 160 160)">
+    <g class="mark-root">
+      <svg x="0" y="0" width="320" height="320" viewBox="0 0 100 100"><defs>
+      <linearGradient id="lg-hub" gradientUnits="userSpaceOnUse" x1="50.00" y1="110.00" x2="50.00" y2="-10.00">
+        <stop offset="0%" stop-color="#0A84FF"/>
+        <stop offset="100%" stop-color="#00F076"/>
+      </linearGradient>
+    </defs><g><circle class="piece" data-piece-id="orbit" style="--idx:0;--dx:33.8px;--dy:-19.5px;--dr:-45deg;" stroke="url(#lg-hub)" stroke-width="6" stroke-linecap="square" stroke-linejoin="round" vector-effect="non-scaling-stroke" fill="none" pathLength="1" stroke-opacity="0.25" stroke-dasharray="1 2" cx="50" cy="52" r="32"/><line class="piece" data-piece-id="edgeN" style="--idx:1;--dx:32.0px;--dy:20.4px;--dr:28deg;" stroke="url(#lg-hub)" stroke-width="6" stroke-linecap="square" stroke-linejoin="round" vector-effect="non-scaling-stroke" fill="none" pathLength="1" x1="50" y1="45" x2="50" y2="24.5"/><line class="piece" data-piece-id="edgeSE" style="--idx:2;--dx:-3.2px;--dy:36.9px;--dr:11deg;" stroke="url(#lg-hub)" stroke-width="6" stroke-linecap="square" stroke-linejoin="round" vector-effect="non-scaling-stroke" fill="none" pathLength="1" x1="56.06217782649107" y1="55.5" x2="73.81569860407207" y2="65.75"/><line class="piece" data-piece-id="edgeSW" style="--idx:3;--dx:-33.3px;--dy:13.8px;--dr:-6deg;" stroke="url(#lg-hub)" stroke-width="6" stroke-linecap="square" stroke-linejoin="round" vector-effect="non-scaling-stroke" fill="none" pathLength="1" x1="43.93782217350893" y1="55.5" x2="26.184301395927935" y2="65.75"/><g class="ping-stack">
+    <circle class="ping" cx="50" cy="52" r="2.4" fill="none" stroke="#00F076" stroke-width="0.7" stroke-opacity="0.85"/>
+    <circle class="ping ping-2" cx="50" cy="52" r="2.4" fill="none" stroke="#00F076" stroke-width="0.7" stroke-opacity="0.85"/>
+    <circle class="ping-dot" cx="50" cy="52" r="2.4" fill="#00F076" opacity="0.55"/>
+  </g><circle class="piece" data-piece-id="hub" style="--idx:4;--dx:-32.9px;--dy:12.0px;--dr:-23deg;" stroke="url(#lg-hub)" stroke-width="6" stroke-linecap="square" stroke-linejoin="round" vector-effect="non-scaling-stroke" fill="none" pathLength="1" cx="50" cy="52" r="7"/><circle class="piece" data-piece-id="hub-core" style="--idx:5;--dx:-25.1px;--dy:-23.0px;--dr:-40deg;" fill="url(#lg-hub)" stroke="none" cx="50" cy="52" r="2.4499999999999997"/><polygon class="piece" data-piece-id="satN" style="--idx:6;--dx:8.5px;--dy:-31.9px;--dr:33deg;" fill="url(#lg-hub)" stroke="none" points="50,14.5 55.5,24.4 44.5,24.4"/><rect class="piece" data-piece-id="satSE" style="--idx:7;--dx:9.6px;--dy:-30.5px;--dr:16deg;" fill="url(#lg-hub)" stroke="none" x="73.21281292110204" y="63.5" width="9" height="9"/><rect class="piece" data-piece-id="satSW" style="--idx:8;--dx:30.5px;--dy:-5.4px;--dr:-1deg;" fill="url(#lg-hub)" stroke="none" x="17.78718707889796" y="63.5" width="9" height="9"/></g></svg>
+    </g>
+  </g>
+  <script><![CDATA[
+  (function(){
+    var s = document.currentScript.parentNode;
+    var mark = s.querySelector('.mark-root');
+    mark.classList.add('entering');
+    setTimeout(function(){ mark.classList.remove('entering'); }, 2100);
+    var hoverCount = 0, hoverPlaying = false, clickPlaying = false;
+    s.addEventListener('mouseenter', function(){
+      if (hoverPlaying) return;
+      hoverPlaying = true;
+      var cls = (hoverCount % 2) === 0 ? 'glitching' : 'pulsing';
+      hoverCount++;
+      s.classList.add(cls);
+      setTimeout(function(){ s.classList.remove(cls); hoverPlaying = false; }, 1200);
+    });
+    s.addEventListener('click', function(){
+      if (clickPlaying) return;
+      clickPlaying = true;
+      s.classList.add('clicked');
+      setTimeout(function(){ s.classList.remove('clicked'); clickPlaying = false; }, 900);
+    });
+  })();]]></script>
+</svg>

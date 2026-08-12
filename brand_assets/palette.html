@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mainframe — Brand Palette</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --color-primary: #0A84FF;
+    --color-secondary: #8D9BB5;
+    --color-accent: #00F076;
+    --color-dark: #0C0C0F;
+    --color-light: #F4F5F7;
+    --color-mid: #2A2D35;
+    --font-display: 'Sora', sans-serif;
+    --font-body: 'DM Sans', sans-serif;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: var(--font-body); background: var(--color-dark); color: #fff; }
+
+  .section { padding: 80px 48px; max-width: 1100px; margin: 0 auto; }
+  .section-label { font-family: var(--font-body); font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.15em; color: var(--color-secondary); margin-bottom: 24px; }
+
+  /* Header */
+  .header { text-align: center; padding: 80px 48px 60px; }
+  .header h1 { font-family: var(--font-display); font-size: 3.5rem; font-weight: 800; letter-spacing: -0.03em; line-height: 1.05; color: #EAEDF2; }
+  .header h1 span { color: var(--color-primary); }
+  .header p { font-family: var(--font-body); font-size: 1.1rem; color: var(--color-secondary); margin-top: 12px; }
+
+  /* Color Swatches */
+  .swatches { display: grid; grid-template-columns: repeat(6, 1fr); gap: 20px; }
+  .swatch { display: flex; flex-direction: column; gap: 10px; }
+  .swatch-block { height: 140px; border-radius: 16px; position: relative; overflow: hidden; border: 1px solid rgba(255,255,255,0.05); }
+  .swatch-block::after { content: ''; position: absolute; top: -50%; left: -50%; width: 100%; height: 100%; background: linear-gradient(135deg, rgba(255,255,255,0.3) 0%, rgba(255,255,255,0.05) 40%, transparent 60%); }
+  .swatch-name { font-size: 0.85rem; font-weight: 600; color: #EAEDF2; }
+  .swatch-hex { font-size: 0.78rem; color: var(--color-secondary); font-family: 'SF Mono', 'Fira Code', monospace; }
+  .swatch-role { font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.1em; color: #555; }
+
+  .divider { height: 1px; background: rgba(255,255,255,0.06); margin: 0 48px; }
+
+  /* Typography */
+  .type-sample { margin-bottom: 32px; }
+  .type-sample .meta { font-size: 0.7rem; color: #555; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 8px; }
+
+  /* Buttons */
+  .btn-row { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 16px; }
+  .btn { display: inline-flex; align-items: center; padding: 14px 28px; border-radius: 10px; font-family: var(--font-body); font-size: 0.95rem; font-weight: 600; border: none; cursor: pointer; }
+  .btn-primary { background: linear-gradient(180deg, #3D9EFF 0%, #0A84FF 40%, #0070E0 100%); color: #fff; box-shadow: 0 1px 0 rgba(255,255,255,0.15) inset, 0 4px 12px rgba(10,132,255,0.3); }
+  .btn-secondary { background: linear-gradient(180deg, #BCC8DC 0%, #8D9BB5 100%); color: var(--color-dark); box-shadow: 0 1px 0 rgba(255,255,255,0.3) inset; }
+  .btn-accent { background: linear-gradient(180deg, #5FFF9F 0%, #00F076 40%, #00CC62 100%); color: var(--color-dark); box-shadow: 0 1px 0 rgba(255,255,255,0.2) inset, 0 4px 12px rgba(0,240,118,0.25); }
+  .btn-outline { background: transparent; color: var(--color-primary); border: 1.5px solid var(--color-primary); }
+
+  /* Light section */
+  .light-section { background: var(--color-light); color: var(--color-dark); }
+  .light-section .section-label { color: var(--color-secondary); }
+  .light-section h2 { color: var(--color-dark); }
+  .light-section p { color: #555B66; }
+</style>
+</head>
+<body>
+  <div class="header">
+    <h1>Main<span>frame</span></h1>
+    <p>Websites engineered with intent.</p>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- Colors -->
+  <div class="section">
+    <p class="section-label">Color Palette</p>
+    <div class="swatches">
+      <div class="swatch">
+        <div class="swatch-block" style="background: linear-gradient(145deg, #3D9EFF 0%, #0A84FF 50%, #0668CC 100%);"></div>
+        <span class="swatch-name">Electric Blue</span>
+        <span class="swatch-hex">#0A84FF</span>
+        <span class="swatch-role">Primary</span>
+      </div>
+      <div class="swatch">
+        <div class="swatch-block" style="background: linear-gradient(145deg, #BCC8DC 0%, #8D9BB5 50%, #6B7A96 100%);"></div>
+        <span class="swatch-name">Chrome</span>
+        <span class="swatch-hex">#8D9BB5</span>
+        <span class="swatch-role">Secondary</span>
+      </div>
+      <div class="swatch">
+        <div class="swatch-block" style="background: linear-gradient(145deg, #5FFF9F 0%, #00F076 50%, #00CC62 100%);"></div>
+        <span class="swatch-name">Neon Mint</span>
+        <span class="swatch-hex">#00F076</span>
+        <span class="swatch-role">Accent</span>
+      </div>
+      <div class="swatch">
+        <div class="swatch-block" style="background: linear-gradient(145deg, #1A1A1F 0%, #0C0C0F 50%, #050507 100%);"></div>
+        <span class="swatch-name">Void</span>
+        <span class="swatch-hex">#0C0C0F</span>
+        <span class="swatch-role">Dark</span>
+      </div>
+      <div class="swatch">
+        <div class="swatch-block" style="background: linear-gradient(145deg, #FFFFFF 0%, #F4F5F7 50%, #E8EAEE 100%);"></div>
+        <span class="swatch-name">Frost</span>
+        <span class="swatch-hex">#F4F5F7</span>
+        <span class="swatch-role">Light</span>
+      </div>
+      <div class="swatch">
+        <div class="swatch-block" style="background: linear-gradient(145deg, #3A3D47 0%, #2A2D35 50%, #1E2028 100%);"></div>
+        <span class="swatch-name">Graphite</span>
+        <span class="swatch-hex">#2A2D35</span>
+        <span class="swatch-role">Mid</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- Typography -->
+  <div class="section">
+    <p class="section-label">Typography</p>
+
+    <div class="type-sample">
+      <p class="meta">Sora ExtraBold — Hero Heading — 3.5rem</p>
+      <h2 style="font-family: var(--font-display); font-size: 3.5rem; font-weight: 800; letter-spacing: -0.03em; line-height: 1.05; color: #EAEDF2;">Precision-built websites for businesses that refuse to look average.</h2>
+    </div>
+
+    <div class="type-sample">
+      <p class="meta">Sora Bold — Section Heading — 2rem</p>
+      <h3 style="font-family: var(--font-display); font-size: 2rem; font-weight: 700; letter-spacing: -0.02em; line-height: 1.2; color: #EAEDF2;">Every layout, interaction, and detail is deliberate.</h3>
+    </div>
+
+    <div class="type-sample">
+      <p class="meta">Sora SemiBold — Subheading — 1.25rem</p>
+      <h4 style="font-family: var(--font-display); font-size: 1.25rem; font-weight: 600; line-height: 1.3; color: #EAEDF2;">Modern websites that establish credibility and drive results.</h4>
+    </div>
+
+    <div class="type-sample">
+      <p class="meta">DM Sans Regular — Body Text — 1rem</p>
+      <p style="font-family: var(--font-body); font-size: 1rem; font-weight: 400; line-height: 1.7; color: var(--color-secondary); max-width: 640px;">We design and build high-performance websites for small businesses ready to compete at a higher level. Every layout, interaction, and detail is deliberate — designed to establish credibility, drive results, and outperform the competition.</p>
+    </div>
+
+    <div class="type-sample">
+      <p class="meta">DM Sans Medium — Label / Small — 0.75rem</p>
+      <p style="font-family: var(--font-body); font-size: 0.75rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.12em; color: #555;">001 / Our Services</p>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- Buttons -->
+  <div class="section">
+    <p class="section-label">Buttons — Dark Background</p>
+    <div class="btn-row">
+      <button class="btn btn-primary">Get Started</button>
+      <button class="btn btn-secondary">View Work</button>
+      <button class="btn btn-accent">Start a Project</button>
+      <button class="btn btn-outline">Learn More</button>
+    </div>
+  </div>
+
+  <!-- Light section -->
+  <div class="light-section">
+    <div class="section">
+      <p class="section-label">Light Section Preview</p>
+      <h2 style="font-family: var(--font-display); font-size: 2.5rem; font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; margin-bottom: 16px;">Your website is your first impression.<br>We make sure it's the right one.</h2>
+      <p style="font-size: 1.05rem; line-height: 1.7; max-width: 600px; color: #555B66;">Mainframe builds modern, conversion-focused websites for small businesses. Every layout, interaction, and detail is deliberate.</p>
+      <div class="btn-row" style="margin-top: 24px;">
+        <button class="btn btn-primary">Get Started</button>
+        <button class="btn" style="background: transparent; color: var(--color-dark); border: 1.5px solid var(--color-dark);">View Work</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Dark CTA section -->
+  <div class="section" style="text-align: center; padding: 100px 48px;">
+    <p class="section-label">Accent CTA</p>
+    <h2 style="font-family: var(--font-display); font-size: 2.5rem; font-weight: 800; letter-spacing: -0.03em; color: #EAEDF2; margin-bottom: 20px;">Ready to elevate your business online?</h2>
+    <button class="btn btn-accent">Start a Project</button>
+  </div>
+</body>
+</html>

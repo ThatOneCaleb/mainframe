@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 120" width="400" height="120">
+  <defs>
+    <linearGradient id="accent-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0A84FF"/>
+      <stop offset="100%" stop-color="#00F076"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Left bracket -->
+  <path d="M 28 16 L 8 60 L 28 104" fill="none" stroke="url(#accent-grad)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Right bracket -->
+  <path d="M 112 16 L 132 60 L 112 104" fill="none" stroke="url(#accent-grad)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- M letterform — geometric, sharp, constructed from diagonal strokes -->
+  <path d="M 44 88 L 44 32 L 70 64 L 96 32 L 96 88" fill="none" stroke="#F4F5F7" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Wordmark: MAINFRAME -->
+  <text x="156" y="72" font-family="'Sora', sans-serif" font-weight="800" font-size="38" letter-spacing="0.08em" fill="#F4F5F7">MAINFRAME</text>
+</svg>
