@@ -10,6 +10,7 @@ node_modules/
 temporary screenshots/
 reference-capture/
 template-reference/
+marketing/
 
 # local editor tooling
 .claude/
